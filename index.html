@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moonlight Static — AIRA · Official Release Page</title>
+<meta name="description" content="Moonlight Static, the new single by AIRA. Listen to the teaser, pre-save, read the credits and set a release reminder.">
+<meta name="theme-color" content="#0b0e1a">
+<meta property="og:title" content="Moonlight Static — AIRA">
+<meta property="og:description" content="A song for the drive home after midnight. Out 16 January 2027.">
+<meta property="og:type" content="music.song">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230b0e1a'/%3E%3Cpath d='M66 18a36 36 0 1 0 16 48A40 40 0 0 1 66 18z' fill='%23f2c879'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0e1a; --bg2:#11162b; --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.11);
+    --ink:#f4f1e8; --muted:#a9aec4; --gold:#f2c879; --violet:#8b7cf6; --rose:#e58bb1;
+    --radius:22px; --shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%,rgba(139,124,246,.32),transparent 60%),
+      radial-gradient(700px 460px at -10% 22%,rgba(229,139,177,.18),transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2) 55%,#0a0d18);
+    color:var(--ink); min-height:100dvh; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .stars{position:fixed;inset:0;pointer-events:none;opacity:.75}
+  .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle 3.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+  @media (prefers-reduced-motion:reduce){.stars i,.disc,.eq span{animation:none!important}}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto;position:relative}
+  header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:.82rem;text-transform:uppercase}
+  .brand .moon{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 68% 34%,#0b0e1a 0 42%,transparent 43%),linear-gradient(140deg,#ffe3ae,var(--gold));box-shadow:0 0 24px rgba(242,200,121,.45)}
+  .pill{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:8px 14px;font-size:.8rem;backdrop-filter:blur(10px)}
+  .pill b{color:var(--gold);font-weight:700}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(18px,4vw,44px) 0 34px}
+  .eyebrow{color:var(--gold);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.76rem;margin-bottom:16px}
+  h1{font-size:clamp(3rem,8.5vw,6.2rem);line-height:.94;letter-spacing:-.03em;font-weight:900}
+  h1 .grad{background:linear-gradient(92deg,var(--gold),var(--rose) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .artist{margin-top:18px;font-size:clamp(1.15rem,2.6vw,1.5rem);color:var(--muted)}
+  .artist b{color:var(--ink);letter-spacing:.28em}
+  .tagline{margin-top:14px;color:var(--muted);line-height:1.65;max-width:34rem;font-size:1.02rem}
+  .countdown{display:flex;gap:10px;margin:28px 0 6px;flex-wrap:wrap}
+  .unit{background:var(--card);border:1px solid var(--line);border-radius:16px;min-width:76px;padding:12px 10px;text-align:center;backdrop-filter:blur(12px)}
+  .unit strong{display:block;font-size:1.7rem;font-variant-numeric:tabular-nums;line-height:1}
+  .unit span{color:var(--muted);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase}
+  .release-note{color:var(--muted);font-size:.88rem;margin-top:10px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  button{font:inherit;cursor:pointer;border:0}
+  .btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:14px 22px;font-weight:800;font-size:.96rem;transition:transform .16s ease,box-shadow .16s ease;text-decoration:none}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:linear-gradient(92deg,var(--gold),#f0a868);color:#241505;box-shadow:0 14px 34px rgba(242,200,121,.28)}
+  .btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(10px)}
+  .btn:hover{transform:translateY(-1px)}
+
+  .cover-wrap{position:relative;justify-self:center;width:min(440px,100%)}
+  .cover{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.16);
+    background:
+      radial-gradient(120px 120px at 72% 26%,#fff3d6 0 34%,#f2c879 55%,transparent 72%),
+      radial-gradient(520px 340px at 20% 110%,rgba(139,124,246,.75),transparent 62%),
+      radial-gradient(420px 300px at 95% 95%,rgba(229,139,177,.55),transparent 60%),
+      linear-gradient(165deg,#1b2247,#0b0e1a 68%);}
+  .cover::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.028) 3px 4px)}
+  .cover .horizon{position:absolute;left:-10%;right:-10%;bottom:0;height:52%;background:linear-gradient(180deg,transparent,rgba(5,7,16,.88));clip-path:polygon(0 62%,18% 44%,34% 58%,52% 34%,70% 52%,86% 38%,100% 55%,100% 100%,0 100%)}
+  .cover .road{position:absolute;left:50%;bottom:0;width:34%;height:34%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(242,200,121,.0),rgba(242,200,121,.35));clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+  .cover .cover-text{position:absolute;left:24px;bottom:22px;z-index:2}
+  .cover .cover-text small{letter-spacing:.3em;color:var(--gold);font-weight:800;font-size:.68rem}
+  .cover .cover-text div{font-size:2rem;font-weight:900;line-height:1.05;margin-top:6px;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+  .disc{position:absolute;right:-44px;top:50%;width:210px;height:210px;transform:translateY(-50%);border-radius:50%;z-index:-1;
+    background:repeating-radial-gradient(circle,#151a30 0 3px,#0c1020 3px 6px);border:1px solid rgba(255,255,255,.14);
+    box-shadow:var(--shadow);animation:spin 14s linear infinite;animation-play-state:paused}
+  .disc::after{content:"";position:absolute;inset:38%;border-radius:50%;background:linear-gradient(140deg,var(--gold),var(--rose))}
+  body.playing .disc{animation-play-state:running}
+  @keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+
+  .player{margin:8px 0 30px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+  .player-top{display:flex;align-items:center;gap:16px}
+  .play{flex:0 0 auto;width:62px;height:62px;border-radius:50%;background:linear-gradient(140deg,var(--gold),#f0a868);color:#241505;display:grid;place-items:center;box-shadow:0 12px 30px rgba(242,200,121,.3)}
+  .play svg{width:24px;height:24px;fill:currentColor}
+  .track{min-width:0;flex:1}
+  .track b{display:block;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .track span{color:var(--muted);font-size:.88rem}
+  .eq{display:flex;gap:3px;align-items:flex-end;height:26px}
+  .eq span{width:4px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--violet));height:22%;animation:eq 1s ease-in-out infinite;animation-play-state:paused}
+  body.playing .eq span{animation-play-state:running}
+  .eq span:nth-child(2){animation-delay:.14s}.eq span:nth-child(3){animation-delay:.28s}.eq span:nth-child(4){animation-delay:.07s}.eq span:nth-child(5){animation-delay:.35s}
+  @keyframes eq{0%,100%{height:18%}50%{height:100%}}
+  .progress{margin-top:16px;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;cursor:pointer}
+  .progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--rose),var(--violet))}
+  .times{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;margin-top:8px;font-variant-numeric:tabular-nums}
+  .player-note{color:var(--muted);font-size:.82rem;margin-top:10px}
+
+  section{padding:26px 0}
+  h2{font-size:clamp(1.5rem,3.6vw,2.1rem);letter-spacing:-.02em;margin-bottom:8px}
+  .sub{color:var(--muted);line-height:1.6;max-width:40rem}
+  .platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .platform{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;color:var(--ink);text-decoration:none;font-weight:750;transition:transform .16s ease,border-color .16s ease}
+  .platform:hover{transform:translateY(-2px);border-color:rgba(242,200,121,.55)}
+  .platform small{display:block;color:var(--muted);font-weight:500;font-size:.76rem;margin-top:2px}
+  .dot{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#10131f}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;backdrop-filter:blur(12px)}
+  .card h3{font-size:1.05rem;margin-bottom:14px;letter-spacing:.02em}
+  .credits{list-style:none;display:grid;gap:11px}
+  .credits li{display:flex;justify-content:space-between;gap:18px;border-bottom:1px dashed rgba(255,255,255,.1);padding-bottom:10px}
+  .credits li:last-child{border:0;padding:0}
+  .credits span{color:var(--muted)} .credits b{text-align:right}
+  .lyrics{color:#e8e2d2;line-height:1.9;font-size:1.02rem}
+  .lyrics em{color:var(--gold);font-style:normal}
+  .presave{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:stretch;margin-top:22px}
+  form{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  input[type=email]{flex:1 1 230px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:14px 18px;font:inherit;outline:none}
+  input[type=email]:focus{border-color:var(--gold)}
+  .form-msg{margin-top:12px;font-size:.9rem;color:var(--gold);min-height:1.3em}
+  .share-actions{display:grid;gap:10px;margin-top:16px}
+  .share-actions .btn{justify-content:center}
+  footer{padding:34px 0 110px;color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:20px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#f4f1e8;color:#171a2b;font-weight:750;padding:13px 20px;border-radius:999px;box-shadow:var(--shadow);transition:transform .3s ease;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;padding-top:8px}
+    .cover-wrap{order:-1;width:min(360px,88vw)}
+    .disc{right:-26px;width:150px;height:150px}
+    .platforms{grid-template-columns:1fr 1fr}
+    .grid,.presave{grid-template-columns:1fr}
+    .unit{min-width:calc(25% - 8px);flex:1}
+    header .pill{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="moon" aria-hidden="true"></span> Moon Devs Studio</div>
+    <div class="pill">New single · <b>16 Jan 2027</b></div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">The new single</p>
+        <h1>Moonlight<br><span class="grad">Static</span></h1>
+        <p class="artist">by <b>AIRA</b></p>
+        <p class="tagline">A song for the drive home after midnight — half a love letter, half a radio signal you almost tuned out. Recorded in one night, mixed for headphones and empty highways.</p>
+
+        <div class="countdown" role="timer" aria-label="Countdown to release">
+          <div class="unit"><strong id="cd-d">–</strong><span>Days</span></div>
+          <div class="unit"><strong id="cd-h">–</strong><span>Hours</span></div>
+          <div class="unit"><strong id="cd-m">–</strong><span>Mins</span></div>
+          <div class="unit"><strong id="cd-s">–</strong><span>Secs</span></div>
+        </div>
+        <p class="release-note" id="releaseNote">Out everywhere Friday, 16 January 2027 · 12:00 AM IST</p>
+
+        <div class="cta-row">
+          <button class="btn btn-primary" id="heroPlay" type="button">▶&nbsp; Play the teaser</button>
+          <a class="btn btn-ghost" href="#presave">Pre-save the song</a>
+        </div>
+      </div>
+
+      <div class="cover-wrap">
+        <div class="disc" aria-hidden="true"></div>
+        <div class="cover" role="img" aria-label="Moonlight Static cover art: a golden moon over a violet night highway">
+          <div class="horizon"></div><div class="road"></div>
+          <div class="cover-text"><small>AIRA</small><div>Moonlight<br>Static</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="player" aria-label="Teaser player">
+      <div class="player-top">
+        <button class="play" id="playBtn" type="button" aria-label="Play teaser">
+          <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="track"><b>Moonlight Static — teaser</b><span>AIRA · original 32-second loop, generated live in your browser</span></div>
+        <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="progress" id="progress" role="slider" aria-label="Teaser progress" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0" tabindex="0"><i id="progressFill"></i></div>
+      <div class="times"><span id="timeNow">0:00</span><span>0:32</span></div>
+      <p class="player-note">No audio file, no tracking — the teaser is synthesized with the Web Audio API, so this page stays one small file that loads instantly on mobile data.</p>
+    </div>
+
+    <section aria-labelledby="listen-h">
+      <h2 id="listen-h">Listen everywhere</h2>
+      <p class="sub">Pre-save once and the song lands in your library the minute it drops. Links go live at midnight on release day.</p>
+      <div class="platforms" id="platforms"></div>
+    </section>
+
+    <section aria-labelledby="story-h">
+      <h2 id="story-h">About the song</h2>
+      <p class="sub">Written on a night bus somewhere past the last toll plaza, “Moonlight Static” is about the person you only ever call when the city goes quiet.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Credits</h3>
+          <ul class="credits">
+            <li><span>Performed by</span><b>AIRA</b></li>
+            <li><span>Written by</span><b>AIRA, Dev Malhotra</b></li>
+            <li><span>Produced by</span><b>Dev Malhotra</b></li>
+            <li><span>Mixed &amp; mastered</span><b>Sana Iqbal</b></li>
+            <li><span>Cover art</span><b>Moon Devs Studio</b></li>
+            <li><span>Label</span><b>Moon Devs Records</b></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>From the chorus</h3>
+          <p class="lyrics">
+            “Your voice comes through the <em>moonlight static</em>,<br>
+            half a signal, half a habit —<br>
+            if the road runs out before the dawn,<br>
+            keep the radio on, keep the radio on.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="presave" aria-labelledby="presave-h">
+      <h2 id="presave-h">Don’t miss the drop</h2>
+      <p class="sub">One email on release morning. No spam, no list-selling — unsubscribe in one tap.</p>
+      <div class="presave">
+        <div class="card">
+          <h3>Pre-save by email</h3>
+          <form id="presaveForm" novalidate>
+            <label class="sr-only" for="email" style="position:absolute;left:-9999px">Email address</label>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+            <button class="btn btn-primary" type="submit">Pre-save</button>
+          </form>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </div>
+        <div class="card">
+          <h3>Remind &amp; share</h3>
+          <div class="share-actions">
+            <button class="btn btn-ghost" id="calendarBtn" type="button">📅&nbsp; Add release to calendar</button>
+            <button class="btn btn-ghost" id="shareBtn" type="button">↗&nbsp; Share this page</button>
+            <button class="btn btn-ghost" id="copyBtn" type="button">⧉&nbsp; Copy link</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2027 Moon Devs Records · Demo release page</span>
+    <span>Made for one song. Swap the config, ship the next one.</span>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ── Edit this block to reuse the page for the next release ───────────── */
+const RELEASE = {
+  title: "Moonlight Static",
+  artist: "AIRA",
+  releaseAt: "2027-01-16T00:00:00+05:30",
+  platforms: [
+    { name: "Spotify",     note: "Pre-save",        color: "#1ed760", letter: "S", url: "https://open.spotify.com/" },
+    { name: "Apple Music", note: "Pre-add",         color: "#fa586a", letter: "",  url: "https://music.apple.com/" },
+    { name: "YouTube",     note: "Official audio",  color: "#ff4e45", letter: "▶", url: "https://www.youtube.com/" },
+    { name: "JioSaavn",    note: "Pre-save",        color: "#2bc5b4", letter: "J", url: "https://www.jiosaavn.com/" }
+  ]
+};
+/* ─────────────────────────────────────────────────────────────────────── */
+
+const $ = id => document.getElementById(id);
+
+/* Starfield */
+(() => {
+  const box = $("stars"), frag = document.createDocumentFragment();
+  for (let i = 0; i < 90; i++) {
+    const s = document.createElement("i");
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.animationDelay = (Math.random() * 3.4) + "s";
+    s.style.opacity = .2 + Math.random() * .7;
+    frag.appendChild(s);
+  }
+  box.appendChild(frag);
+})();
+
+/* Platform cards */
+$("platforms").innerHTML = RELEASE.platforms.map(p => `
+  <a class="platform" href="${p.url}" target="_blank" rel="noopener">
+    <span class="dot" style="background:${p.color}">${p.letter}</span>
+    <span>${p.name}<small>${p.note}</small></span>
+  </a>`).join("");
+
+/* Countdown */
+const target = new Date(RELEASE.releaseAt).getTime();
+function tickCountdown() {
+  let diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24,
+        m = Math.floor(diff / 6e4) % 60, s = Math.floor(diff / 1e3) % 60;
+  $("cd-d").textContent = d; $("cd-h").textContent = String(h).padStart(2, "0");
+  $("cd-m").textContent = String(m).padStart(2, "0"); $("cd-s").textContent = String(s).padStart(2, "0");
+  if (diff === 0) $("releaseNote").textContent = "Out now — everywhere you listen.";
+}
+tickCountdown(); setInterval(tickCountdown, 1000);
+
+/* Toast */
+let toastTimer;
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+/* ── Teaser player: an original loop synthesized with Web Audio ────────
+   Chord pad (Am – F – C – G) + soft pluck melody + vinyl crackle.
+   32 seconds, seekable, no audio file to download.                     */
+const DURATION = 32, CHORDS = [[220,261.63,329.63],[174.61,220,261.63],[196,261.63,329.63],[196,246.94,293.66]];
+const MELODY = [440,523.25,659.25,523.25, 440,349.23,440,523.25, 392,523.25,659.25,783.99, 659.25,587.33,493.88,440];
+let ctx, master, playing = false, startedAt = 0, offset = 0, raf, nodes = [];
+
+function buildGraph() {
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  master = ctx.createGain(); master.gain.value = 0;
+  const comp = ctx.createDynamicsCompressor();
+  master.connect(comp); comp.connect(ctx.destination);
+}
+function schedule(fromSec) {
+  stopNodes();
+  const t0 = ctx.currentTime + 0.06, barLen = DURATION / 8;
+  for (let bar = 0; bar < 8; bar++) {
+    const barStart = bar * barLen;
+    if (barStart + barLen <= fromSec) continue;
+    const at = t0 + Math.max(0, barStart - fromSec);
+    const chord = CHORDS[bar % 4];
+    chord.forEach(freq => {                       // warm pad
+      const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+      o.type = "triangle"; o.frequency.value = freq;
+      f.type = "lowpass"; f.frequency.value = 900;
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime(0.05, at + 0.6);
+      g.gain.setValueAtTime(0.05, at + barLen - 0.6);
+      g.gain.linearRampToValueAtTime(0, at + barLen);
+      o.connect(f); f.connect(g); g.connect(master);
+      o.start(at); o.stop(at + barLen + 0.1); nodes.push(o);
+    });
+    for (let step = 0; step < 2; step++) {        // pluck melody, 2 notes/bar
+      const noteAt = barStart + step * (barLen / 2);
+      if (noteAt < fromSec) continue;
+      const atN = t0 + (noteAt - fromSec);
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = MELODY[(bar * 2 + step) % MELODY.length];
+      g.gain.setValueAtTime(0.0001, atN);
+      g.gain.exponentialRampToValueAtTime(0.16, atN + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, atN + 1.6);
+      o.connect(g); g.connect(master);
+      o.start(atN); o.stop(atN + 1.7); nodes.push(o);
+    }
+  }
+  /* gentle vinyl crackle */
+  const len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() > 0.9985 ? 0.5 : 0.012);
+  const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+  const cg = ctx.createGain(); cg.gain.value = 0.35;
+  src.connect(cg); cg.connect(master); src.start(t0); nodes.push(src);
+  startedAt = t0 - fromSec;
+}
+function stopNodes() { nodes.forEach(n => { try { n.stop(); } catch(e){} }); nodes = []; }
+function fmt(s) { return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"); }
+function paintProgress() {
+  const now = playing ? Math.min(DURATION, ctx.currentTime - startedAt) : offset;
+  $("progressFill").style.width = (now / DURATION * 100) + "%";
+  $("timeNow").textContent = fmt(now);
+  $("progress").setAttribute("aria-valuenow", Math.round(now));
+  if (playing && now >= DURATION) { pause(); offset = 0; paintProgress(); return; }
+  if (playing) raf = requestAnimationFrame(paintProgress);
+}
+function setPlayUI() {
+  document.body.classList.toggle("playing", playing);
+  $("playIcon").innerHTML = playing ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+  $("playBtn").setAttribute("aria-label", playing ? "Pause teaser" : "Play teaser");
+  $("heroPlay").innerHTML = playing ? "❚❚&nbsp; Pause the teaser" : "▶&nbsp; Play the teaser";
+}
+async function play() {
+  if (!ctx) buildGraph();
+  await ctx.resume();
+  schedule(offset);
+  master.gain.cancelScheduledValues(ctx.currentTime);
+  master.gain.linearRampToValueAtTime(0.9, ctx.currentTime + 0.4);
+  playing = true; setPlayUI(); paintProgress();
+}
+function pause() {
+  if (playing) offset = Math.min(DURATION, ctx.currentTime - startedAt);
+  playing = false;
+  if (master) master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.15);
+  setTimeout(stopNodes, 200);
+  cancelAnimationFrame(raf); setPlayUI(); paintProgress();
+}
+const toggle = () => playing ? pause() : play();
+$("playBtn").addEventListener("click", toggle);
+$("heroPlay").addEventListener("click", toggle);
+$("progress").addEventListener("click", e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  offset = Math.max(0, Math.min(DURATION, (e.clientX - r.left) / r.width * DURATION));
+  if (playing) schedule(offset); paintProgress();
+});
+$("progress").addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  offset = Math.max(0, Math.min(DURATION, offset + (e.key === "ArrowRight" ? 2 : -2)));
+  if (playing) schedule(offset); paintProgress();
+});
+
+/* Pre-save (demo: stored locally, wire to your mailing list API) */
+$("presaveForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const email = $("email").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    $("formMsg").textContent = "That email doesn’t look right — mind checking it?";
+    return;
+  }
+  localStorage.setItem("presave:" + RELEASE.title, email);
+  $("formMsg").textContent = "You’re in. One email on release morning, promise. 🌙";
+  toast("Pre-saved — see you at midnight.");
+  e.target.reset();
+});
+
+/* Calendar (.ics download, no backend needed) */
+$("calendarBtn").addEventListener("click", () => {
+  const start = new Date(RELEASE.releaseAt), end = new Date(start.getTime() + 36e5);
+  const stamp = d => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Moon Devs//Release Page//EN","BEGIN:VEVENT",
+    "UID:" + Date.now() + "@moondevs","DTSTAMP:" + stamp(new Date()),
+    "DTSTART:" + stamp(start), "DTEND:" + stamp(end),
+    "SUMMARY:" + RELEASE.title + " — " + RELEASE.artist + " (out now)",
+    "DESCRIPTION:The new single drops at midnight. " + location.href,
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  a.download = "moonlight-static-release.ics"; a.click();
+  URL.revokeObjectURL(a.href);
+  toast("Calendar file downloaded.");
+});
+
+/* Share / copy */
+$("shareBtn").addEventListener("click", async () => {
+  const data = { title: RELEASE.title + " — " + RELEASE.artist,
+                 text: "A song for the drive home after midnight. Out 16 Jan 2027.",
+                 url: location.href };
+  if (navigator.share) { try { await navigator.share(data); } catch(e){} }
+  else { await navigator.clipboard.writeText(location.href); toast("Link copied — share it anywhere."); }
+});
+$("copyBtn").addEventListener("click", async () => {
+  await navigator.clipboard.writeText(location.href);
+  toast("Link copied.");
+});
+</script>
+</body>
+</html>
